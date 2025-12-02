@@ -1,0 +1,52 @@
+# Implementation Plan - Knowledge Base and Statistics
+
+## Goal Description
+Implement two new modules: a **Knowledge Base** for storing and retrieving helpful information, and a **Statistics Dashboard** for visualizing key metrics.
+
+## Proposed Changes
+
+### Backend (Server)
+
+#### [MODIFY] [database.js](file:///c:/Users/WINDOWS%2011/.gemini/antigravity/scratch/server/database.js)
+- Add `knowledge_base` table creation.
+
+#### [MODIFY] [index.js](file:///c:/Users/WINDOWS%2011/.gemini/antigravity/scratch/server/index.js)
+- Add API endpoints for Knowledge Base:
+    - `GET /api/knowledge-base`
+    - `POST /api/knowledge-base` (Admin only)
+    - `PUT /api/knowledge-base/:id` (Admin only)
+    - `DELETE /api/knowledge-base/:id` (Admin only)
+- Add API endpoints for Statistics:
+    - `GET /api/stats` (Admin only) - Returns counts of quotes, users, quotes by status, etc.
+
+### Frontend (Client)
+
+#### [MODIFY] [App.jsx](file:///c:/Users/WINDOWS%2011/.gemini/antigravity/scratch/client/src/App.jsx)
+- Add routes for `/knowledge-base` and `/stats`.
+
+#### [NEW] [KnowledgeBase.jsx](file:///c:/Users/WINDOWS%2011/.gemini/antigravity/scratch/client/src/pages/KnowledgeBase.jsx)
+- Display list of articles.
+- Admin view to add/edit/delete articles.
+
+#### [NEW] [Statistics.jsx](file:///c:/Users/WINDOWS%2011/.gemini/antigravity/scratch/client/src/pages/Statistics.jsx)
+- Display charts/cards with metrics (Total Quotes, Completed, Pending, etc.).
+
+## Verification Plan
+
+### Automated Tests
+- None currently set up.
+
+### Manual Verification
+1.  **Knowledge Base**:
+    - Log in as Admin.
+    - Navigate to Knowledge Base.
+    - Create a new article.
+    - Verify it appears in the list.
+    - Edit the article.
+    - Delete the article.
+    - Log in as User.
+    - Verify articles are visible but edit/delete buttons are not.
+2.  **Statistics**:
+    - Log in as Admin.
+    - Navigate to Statistics.
+    - Verify numbers match the data in the database (e.g., create a new quote and see if "Total Quotes" increases).
