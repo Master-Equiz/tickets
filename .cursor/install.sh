@@ -32,7 +32,9 @@ fi
 if ! command -v fuse-overlayfs >/dev/null 2>&1; then
   log "Installing fuse-overlayfs..."
   sudo apt-get update -qq
-  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --force-confold fuse3 fuse-overlayfs
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+    -o Dpkg::Options::=--force-confold -o Dpkg::Options::=--force-confdef \
+    fuse3 fuse-overlayfs
 else
   log "fuse-overlayfs already installed."
 fi
